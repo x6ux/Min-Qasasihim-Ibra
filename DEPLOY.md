@@ -55,7 +55,7 @@ Set-Content .env $orig -NoNewline
 ```
 (القيمة الفاضية تخلي الموقع يكلّم نفس العنوان اللي فتحته منه.)
 
-مهم بعد كل بناء: غيّر اسم المجلد `backend\web\assets\node_modules` إلى `vendor`، وبدّل النص `assets/node_modules` بـ`assets/vendor` داخل ملف `backend\web\_expo\static\js\web\entry-*.js`. السبب: أي مجلد اسمه `node_modules` يُستبعد عند الرفع، فتختفي الخطوط والأيقونات (تظهر مربعات). ثم `git add . && git commit && git push` وRender ينشر تلقائياً.
+مهم بعد كل بناء: شغّل `powershell -File scripts\postbuild.ps1` من مجلد `frontend`. يغيّر اسم `assets\node_modules` إلى `vendor` (لأن المجلدات بهذا الاسم تُستبعد عند الرفع فتختفي الأيقونات)، ويضيف ملفات تثبيت التطبيق (PWA) في `index.html`. ثم `git add . && git commit && git push` وRender ينشر تلقائياً.
 
 ## ملاحظات
 - التقييمات وتقدّم الأطفال تُحفظ في Atlas، فتبقى بعد إعادة تشغيل الخادم.
