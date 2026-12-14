@@ -5,7 +5,6 @@ import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import {
   ActivityIndicator,
-  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -14,18 +13,15 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Feather from "@react-native-vector-icons/feather";
-import { WebView } from "react-native-webview";
 
-import { api, youtubeSearchUrl } from "@/src/api";
-import ClipPlayer from "@/src/components/clip-player";
-import { videoFor } from "@/src/clips";
+import { api } from "@/src/api";
 import { getDeviceId } from "@/src/device";
 import { fonts, makeStyles, radius, spacing, useTheme } from "@/src/theme";
 
 const HERO_FALLBACK =
   "https://images.unsplash.com/photo-1772289935653-f5a7950205cf?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODF8MHwxfHNlYXJjaHwzfHxEZXNlcnQlMjBtb3VudGFpbnMlMjBzdGFycnklMjBza3klMjBjYWxtJTIwbGFuZHNjYXBlfGVufDB8fHx8MTc5MDYyODY3OXww&ixlib=rb-4.1.0&q=85";
 
-type Section = "story" | "miracles" | "lessons" | "video";
+type Section = "story" | "miracles" | "lessons";
 
 const useStyles = makeStyles((colors) => ({
   center: { flex: 1, alignItems: "center", justifyContent: "center" },
@@ -53,13 +49,6 @@ const useStyles = makeStyles((colors) => ({
     lineHeight: 28, textAlign: "right", fontStyle: "italic",
   },
   story: { fontFamily: fonts.body, fontSize: 16, color: colors.onSurface, lineHeight: 32, textAlign: "right" },
-  videoBox: { height: 220, borderRadius: radius.md, overflow: "hidden", backgroundColor: "#000" },
-  videoFallback: {
-    flex: 1, alignItems: "center", justifyContent: "center",
-    backgroundColor: colors.surfaceSecondary, gap: spacing.sm, padding: spacing.lg,
-  },
-  videoFallbackTxt: { fontFamily: fonts.body, color: colors.muted, textAlign: "center" },
-  videoNote: { fontFamily: fonts.body, fontSize: 12, color: colors.muted, marginTop: spacing.sm, textAlign: "right" },
   item: {
     flexDirection: "row", gap: spacing.md, alignItems: "flex-start",
     padding: spacing.md, backgroundColor: colors.surfaceSecondary,
@@ -130,7 +119,6 @@ export default function StoryDetail() {
   }
 
   const p = prophetQ.data;
-  const video = videoFor(p.id);
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.surface }}>
@@ -161,7 +149,6 @@ export default function StoryDetail() {
           contentContainerStyle={{ paddingHorizontal: spacing.lg, gap: spacing.sm, paddingVertical: spacing.md }}
         >
           <SectionChip active={section === "story"} label="القصة" onPress={() => setSection("story")} testID="chip-story" />
-          <SectionChip active={section === "video"} label="فيديو" onPress={() => setSection("video")} testID="chip-video" />
           <SectionChip active={section === "miracles"} label="المعجزات" onPress={() => setSection("miracles")} testID="chip-miracles" />
           <SectionChip active={section === "lessons"} label="الدروس" onPress={() => setSection("lessons")} testID="chip-lessons" />
         </ScrollView>
@@ -172,38 +159,6 @@ export default function StoryDetail() {
             <Text style={styles.story}>{p.story}</Text>
           </View>
         )}
-
-     {section === "video" && (
-  <View style={styles.body}>
-    <Text style={styles.blockTitle}>{video ? `قصة ${p.name_short} بالفيديو` : "مقاطع ذات صلة من يوتيوب"}</Text>
-    <View style={styles.videoBox}>
-      {video ? (
-        <ClipPlayer uri={video.url} />
-      ) : Platform.OS === "web" ? (
-        <View style={styles.videoFallback}>
-          <Feather name="youtube" size={36} color={colors.brandPrimary} />
-          <Text style={styles.videoFallbackTxt}>افتح التطبيق على الجوّال لمشاهدة الفيديو</Text>
-        </View>
-      ) : (
-        <WebView
-          testID={`youtube-webview-${p.id}`}
-          source={{ uri: youtubeSearchUrl(p.youtube_query) }}
-          style={{ flex: 1 }}
-          allowsFullscreenVideo
-          javaScriptEnabled
-          domStorageEnabled
-          mediaPlaybackRequiresUserAction={false}
-          userAgent="Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36"
-        />
-      )}
-    </View>
-    <Text style={styles.videoNote}>
-      {video
-        ? video.credit
-        : `يتم البحث عن قصة ${p.name_short} تلقائيًا في يوتيوب.`}
-    </Text>
-  </View>
-)}
 
         {section === "miracles" && (
           <View style={styles.body}>

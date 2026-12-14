@@ -634,23 +634,6 @@ export default function Home() {
           </Pressable>
         </View>
 
-        <Pressable
-          testID="home-clips-card"
-          onPress={() => router.push("/clips" as any)}
-          style={[styles.prayerCard, { marginTop: spacing.lg }]}
-        >
-          <View style={styles.prayerIconCircle}>
-            <Feather name="play-circle" size={22} color={colors.brandSecondary} />
-          </View>
-          <View style={{ flex: 1 }}>
-            <Text style={styles.prayerCardTitle}>معجزات الأنبياء</Text>
-            <Text style={styles.prayerCardSub}>مقاطع نوح وصالح وإبراهيم وموسى وداود وسليمان</Text>
-          </View>
-          <View style={styles.prayerCardArrow}>
-            <Feather name="chevron-left" size={16} color={colors.onSurface} />
-          </View>
-        </Pressable>
-
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>معجزة اليوم</Text>
           <View style={styles.miracleCard} testID="miracle-of-day-card">

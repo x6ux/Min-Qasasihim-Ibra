@@ -175,7 +175,3 @@ export function absAudioUrl(path: string) {
   return path.startsWith("http") ? path : `${BASE}${path}`;
   
 }
-export function youtubeSearchUrl(query: string) {
-  const q = encodeURIComponent(query);
-  return `https://m.youtube.com/results?search_query=${q}`;
-}
